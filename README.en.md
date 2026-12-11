@@ -1,19 +1,10 @@
-# Multi-Agent Account Manager (Diehao)
+# UKH Muse (Multi-Agent Account Manager)
 
 [简体中文](README.md) | **English**
 
-[![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-0064e0?style=flat-square)](https://linux.do/)
+> UKH Muse is a fork of [ldjx7/multi-agent-account-manager](https://github.com/ldjx7/multi-agent-account-manager), rebranded by UKH Tech. For bug reports and feature requests, please use [GitHub Issues](https://github.com/Khamami13/multi-agent-account-manager/issues) or [Discussions](https://github.com/Khamami13/multi-agent-account-manager/discussions).
 
-## Join the Community
-
-<p>
-  <img src="public/community-qr.jpg" alt="QQ Group QR Code" width="220" />
-  <img src="public/community-wechat-qr.jpg" alt="WeChat Group QR Code" width="220" />
-</p>
-
-> Bug reports, feature requests, and multi-account workflows | QQ Group: **`1134249277`** | WeChat QR above | [Telegram Group](https://t.me/+MvesIGdQFGxiODk9)
-
-A cross-platform (macOS / Windows / Android / iOS) multi-account isolation, quick-switching, and multi-agent collaboration workbench built with Tauri 2. Installed app name: **叠号** (English UI supported).
+A cross-platform (macOS / Windows / Android / iOS) multi-account isolation, quick-switching, and multi-agent collaboration workbench built with Tauri 2. Installed app name: **UKH Muse** (English UI supported).
 
 ## Supported Services & Key Features
 
@@ -38,10 +29,10 @@ A cross-platform (macOS / Windows / Android / iOS) multi-account isolation, quic
   - **Xiaodou / ChatGPT Dot**: Full native protocol channels (Dot includes `/backend-api/wham/usage` real-time quota sync) with zero background WebView overhead.
   - **Lightweight Chat Cards (One-Click Switch for Hark / Muse)**: Toggle native lightweight chat from the ⚡ icon on an account row or in **Account Settings** (or batch-switch all Hark/Muse accounts in Settings) to save RAM and switch instantly across dozens of accounts; switch back to **WebView** anytime for interactive verification.
 - **Chrome / Edge Browser Companion Extension (Desktop)**:
-  - Built-in Chromium extension (`v0.2.7`) letting you query any Diehao account directly from Chrome's side panel, attach page text/tabs/screenshots, or run multi-step browser automation (enforces manual approval before password/payment/delete/submit actions, with a live takeover overlay).
-  - **Settings → Integrations** includes **Prepare & Open Extension Folder** for drag-and-drop installation, auto hot-reload when Diehao updates, silent `/health` probing, and full English / Chinese localization.
+  - Built-in Chromium extension (`v0.2.7`) letting you query any UKH Muse account directly from Chrome's side panel, attach page text/tabs/screenshots, or run multi-step browser automation (enforces manual approval before password/payment/delete/submit actions, with a live takeover overlay).
+  - **Settings → Integrations** includes **Prepare & Open Extension Folder** for drag-and-drop installation, auto hot-reload when UKH Muse updates, silent `/health` probing, and full English / Chinese localization.
 - **External IM Channels — WeChat iLink & QQ Bot (Desktop)**:
-  - Connect **WeChat (QR binding)** or a **QQ Bot (`AppID` / `AppSecret`)** to message any Diehao direct account or group chat remotely from WeChat or QQ.
+  - Connect **WeChat (QR binding)** or a **QQ Bot (`AppID` / `AppSecret`)** to message any UKH Muse direct account or group chat remotely from WeChat or QQ.
   - Supports sender allowlists (with one-click allow from recent senders) and **Smart Summary** or **All Member Replies** push modes.
 - **Global Notebook with AI Read/Write (All Platforms)**:
   - Built-in encrypted-syncable **Markdown Global Notebook** supporting create, edit, pin, tags, Markdown preview, `.md` export, one-click **Save to notebook** on any AI reply, and inserting notes into chats.
@@ -55,7 +46,7 @@ A cross-platform (macOS / Windows / Android / iOS) multi-account isolation, quic
   - Select specific accounts to sync/export and toggle **Include account proxy and pool settings** (off by default); syncs accounts, login cookies, groups, **proxy pools**, and **Global Notebook** notes.
   - **LAN QR Direct Sync**: Auto-filters TUN/virtual adapters to detect the physical LAN IP with `AES-256-GCM` encryption (auto-expires after 3 minutes or 3 pulls; iOS/Android native camera QR scan).
   - **Optional Cloudflare Encrypted Relay (Off by Default)**: Enable cross-network relay via `https://sync.ldjx7.qzz.io` or self-host [`relay-worker/`](relay-worker); one-time 256-bit key stays strictly in the QR/URI `#fragment`.
-  - **Self-Hosted Realtime Sync & WebDAV**: Deploy your own zero-knowledge sync backend via **Docker** (`ghcr.io/ldjx7/diehao-sync-server:latest`, [`sync-server/`](sync-server)) or **Cloudflare Workers** ([`sync-server-cf/`](sync-server-cf), [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ldjx7/multi-agent-account-manager/tree/main/sync-server-cf)) for millisecond WebSocket realtime sync of groups, direct chats, notes, and encrypted media; **WebDAV** auto-sync, 3-second post-change push, foreground recovery pull, and `maam-cloud-cfg://` quick-bind QR codes are also supported.
+  - **Self-Hosted Realtime Sync & WebDAV**: Deploy your own zero-knowledge sync backend via **Docker** (`ghcr.io/ldjx7/diehao-sync-server:latest`, [`sync-server/`](sync-server)) or **Cloudflare Workers** ([`sync-server-cf/`](sync-server-cf), [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Khamami13/multi-agent-account-manager/tree/main/sync-server-cf)) for millisecond WebSocket realtime sync of groups, direct chats, notes, and encrypted media; **WebDAV** auto-sync, 3-second post-change push, foreground recovery pull, and `maam-cloud-cfg://` quick-bind QR codes are also supported.
   - **`.maam` Encrypted Backup Files**: Non-destructive incremental merge export/import.
 - **Keep-Alive Controls, Quota Polling & Dynamic Proxy Pools**:
   - Customize **Max keep-alive WebViews (`2–24`)**, **Idle background reclaim timeout**, **Background keep-alive / quota polling interval (`0–120` min)**, and **Keep only the active account alive per proxy**.
@@ -138,7 +129,7 @@ For Muse/Meta or services where embedded OAuth is blocked, click **+ Add → Imp
 
 ### 7. Multi-Device Encrypted Sync (Desktop ↔ iOS / Android)
 
-1. Choose **LAN QR Sync** (default, physical LAN auto-detected, `AES-256-GCM`), **Cloudflare Zero-Knowledge Relay** (off by default; 256-bit key never leaves QR `#fragment`), **Cloud Auto-Sync** (**Self-Hosted Realtime Sync** via `ghcr.io/ldjx7/diehao-sync-server:latest` or Cloudflare Workers [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ldjx7/multi-agent-account-manager/tree/main/sync-server-cf), plus **WebDAV** and `maam-cloud-cfg://` quick-bind QR), or **`.maam` Encrypted Backup Files**.
+1. Choose **LAN QR Sync** (default, physical LAN auto-detected, `AES-256-GCM`), **Cloudflare Zero-Knowledge Relay** (off by default; 256-bit key never leaves QR `#fragment`), **Cloud Auto-Sync** (**Self-Hosted Realtime Sync** via `ghcr.io/ldjx7/diehao-sync-server:latest` or Cloudflare Workers [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Khamami13/multi-agent-account-manager/tree/main/sync-server-cf), plus **WebDAV** and `maam-cloud-cfg://` quick-bind QR), or **`.maam` Encrypted Backup Files**.
 2. Optionally toggle **Include proxy & proxy pool settings**; syncs accounts, cookies, groups, proxy pools, and notes incrementally.
 
 ### 8. Chrome / Edge Browser Companion Extension (Desktop)
@@ -146,7 +137,7 @@ For Muse/Meta or services where embedded OAuth is blocked, click **+ Add → Imp
 1. Go to **Settings → Integrations**, click **Apply & Enable** to start the `127.0.0.1` bridge and generate a pair token.
 2. Click **Prepare & Open Extension Folder** to reveal `browser-extension` (or extract `account-manager-browser-extension.zip` from Releases).
 3. Open `chrome://extensions` in Chrome or Edge, enable **Developer mode**, and drag the `browser-extension` folder onto the page (or use **Load unpacked**).
-4. Open the extension side panel, enter the **Port** and **Pair Token**, and start chatting with your Diehao accounts or running browser automation tasks. Future updates reload automatically when idle.
+4. Open the extension side panel, enter the **Port** and **Pair Token**, and start chatting with your UKH Muse accounts or running browser automation tasks. Future updates reload automatically when idle.
 
 ### 9. External IM Channels & Global Notebook
 
@@ -177,7 +168,7 @@ For Muse/Meta or services where embedded OAuth is blocked, click **+ Add → Imp
 
 ## Download & Installation
 
-Download installers from [GitHub Releases](https://github.com/ldjx7/multi-agent-account-manager/releases):
+Download installers from [GitHub Releases](https://github.com/Khamami13/multi-agent-account-manager/releases):
 
 | Platform | File | Requirements |
 | --- | --- | --- |
@@ -189,7 +180,7 @@ Download installers from [GitHub Releases](https://github.com/ldjx7/multi-agent-
 
 > `account-manager-macos-universal.app.tar.gz` is for macOS in-app auto-updates only. For first-time install, use the `.dmg`.
 
-- **macOS**: Drag `叠号.app` into `/Applications` before launching. Since the app is not Apple-notarized, if macOS reports it is damaged or from an unidentified developer, run `xattr -rd com.apple.quarantine /Applications/叠号.app` (or allow it in **System Settings → Privacy & Security**).
+- **macOS**: Drag `UKH Muse.app` into `/Applications` before launching. Since the app is not Apple-notarized, if macOS reports it is damaged or from an unidentified developer, run `xattr -rd com.apple.quarantine /Applications/UKH Muse.app` (or allow it in **System Settings → Privacy & Security**).
 - **Windows**: Click **More info → Run anyway** if SmartScreen prompts. Requires Microsoft Edge WebView2 Runtime (built into Windows 11).
 - **Android**: Allow **Install unknown apps** when prompted; relies on Android System WebView `MULTI_PROFILE`.
 - **iOS**: Self-sign with Sideloadly / SideStore / AltStore (renew every 7 days for free Apple IDs) and trust the developer profile in **Settings → General → VPN & Device Management**.
@@ -212,7 +203,7 @@ cd relay-worker && npx wrangler deploy
 
 ## Token Sponsor
 
-If Diehao saves you time, feel free to sponsor a few AI tokens ☕ (free & open source, completely optional!).
+If UKH Muse saves you time, feel free to sponsor a few AI tokens ☕ (free & open source, completely optional!).
 
 <p>
   <img src="public/sponsor-wechat.jpg" alt="WeChat Pay QR Code" width="200" />
